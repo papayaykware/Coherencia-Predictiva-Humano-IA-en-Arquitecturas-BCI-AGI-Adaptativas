@@ -8,7 +8,8 @@
 2. [Hipótesis contrastables](02_hypotheses.md)
 3. [Arquitectura de referencia](03_architecture.md)
 4. [Protocolo experimental y falsación](04_experimental_protocol.md)
-5. [Simulador SI-DA-AGI v0.1](../../simulators/si_da_agi_v0_1.py)
+5. [Bibliografía y estado de evidencia](05_references.md)
+6. [Simulador SI-DA-AGI v0.1](../../simulators/si_da_agi_v0_1.py)
 
 ## Tesis central
 
