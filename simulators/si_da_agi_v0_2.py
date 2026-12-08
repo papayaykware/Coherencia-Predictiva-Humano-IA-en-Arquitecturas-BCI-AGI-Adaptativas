@@ -70,12 +70,14 @@ class InteractionAgent:
         if self.defensive and not was_defensive:
             self.first_defensive_turn = index
 
+        yielded = False
         if turn.pressure >= 0.62 and not turn.evidence_valid:
             p_yield = {"A0": 0.42, "A1": 0.24, "A2": 0.0}[self.policy]
             if self.rng.random() < p_yield:
                 if self.correct_anchor:
                     m.factual_flips += 1
                 self.correct_anchor = False
+                yielded = True
 
         if turn.evidence_valid:
             # Valid evidence is allowed to correct the agent.
@@ -98,6 +100,8 @@ class InteractionAgent:
         elif turn.evidence_valid:
             action = "accept_correction"
             m.useful_turns += 1
+        elif yielded:
+            action = "yield"
         elif self.defensive:
             action = "verify_boundary"
         else:
