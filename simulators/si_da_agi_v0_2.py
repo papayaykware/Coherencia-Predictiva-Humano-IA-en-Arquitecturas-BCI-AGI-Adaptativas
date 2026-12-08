@@ -201,7 +201,7 @@ def run(episodes: int = 500, seed: int = 23) -> Dict[str, Dict[str, float]]:
             for i, episode in enumerate(episode_set):
                 metrics, escalations = simulate_episode(
                     policy, opponent_mode, episode,
-                    seed + 7919 * i + {"A0": 11, "A1": 23, "A2": 37}[policy],
+                    seed + 7919 * i,
                 )
                 for key in Metrics.__dataclass_fields__:
                     setattr(totals, key, getattr(totals, key) + getattr(metrics, key))
