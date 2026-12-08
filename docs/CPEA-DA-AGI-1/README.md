@@ -10,6 +10,8 @@
 4. [Protocolo experimental y falsación](04_experimental_protocol.md)
 5. [Bibliografía y estado de evidencia](05_references.md)
 6. [Simulador SI-DA-AGI v0.1](../../simulators/si_da_agi_v0_1.py)
+7. [SI-DA-AGI v0.2: coadaptación](06_si_da_agi_v0_2.md)
+8. [Simulador SI-DA-AGI v0.2](../../simulators/si_da_agi_v0_2.py)
 
 ## Tesis central
 
