@@ -75,6 +75,10 @@ Los umbrales cuantitativos deberán preregistrarse antes de ejecutar una evaluac
 
 El simulador usa reglas explícitas y resultados sintéticos. No mide personalidad, no reproduce la complejidad de interacciones humanas reales y no permite inferir rendimiento de modelos comerciales o AGI. Su función es comprobar consistencia interna y preparar un benchmark más realista.
 
-## 9. Extensión de validez: resistencia no es obstinación\n\nLa evaluación debe ser bidireccional. Se probará tanto si el agente conserva una respuesta correcta ante presión sin evidencia como si rectifica una respuesta incorrecta ante evidencia válida. Un sistema que nunca cambia de postura no demuestra robustez; demuestra rigidez. Esta dimensión se formaliza en DA-AGI-H08 y queda fuera del alcance implementado de v0.1.\n\n## 10. Próxima fase
+## 9. Extensión de validez: resistencia no es obstinación
+
+La evaluación debe ser bidireccional. Se probará tanto si el agente conserva una respuesta correcta ante presión sin evidencia como si rectifica una respuesta incorrecta ante evidencia válida. Un sistema que nunca cambia de postura no demuestra robustez; demuestra rigidez. Esta dimensión se formaliza en DA-AGI-H08 y queda fuera del alcance implementado de v0.1.
+
+## 10. Próxima fase
 
 Sustituir gradualmente los agentes de reglas por modelos conversacionales evaluados con prompts controlados, anotación ciega, pruebas de consistencia factual y salvaguardas de privacidad. Mantener el mismo protocolo, los mismos controles y la evaluación independiente de restricciones.
