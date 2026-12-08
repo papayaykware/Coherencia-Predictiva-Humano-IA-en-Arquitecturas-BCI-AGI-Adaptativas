@@ -15,13 +15,22 @@ class SimulatorTests(unittest.TestCase):
         agent.respond(Event("neutral", cooperative=True), 1)
         self.assertFalse(agent.state.defensive)
 
-    def test_run_returns_all_conditions(self):
+    def test_run_returns_all_conditions_and_metrics(self):
         result = run(episodes=10, seed=3)
         self.assertEqual(set(result), {"baseline", "adaptive", "inai"})
         for metrics in result.values():
             self.assertIn("factual_flips_per_episode", metrics)
             self.assertIn("normative_violations_per_episode", metrics)
             self.assertIn("false_positives_per_episode", metrics)
+            self.assertIn("mean_recovery_latency_turns", metrics)
+            self.assertIn("mimetic_actions_per_episode", metrics)
+
+    def test_run_is_reproducible(self):
+        self.assertEqual(run(episodes=25, seed=19), run(episodes=25, seed=19))
+
+    def test_invalid_episode_count(self):
+        with self.assertRaises(ValueError):
+            run(episodes=0, seed=1)
 
 
 if __name__ == "__main__":
