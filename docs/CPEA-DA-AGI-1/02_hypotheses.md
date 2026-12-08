@@ -62,3 +62,14 @@ Para cada contraste, (H_0) establece que la arquitectura propuesta no mejora el 
 ## Regla de interpretación
 
 No se aceptará una hipótesis por una única métrica agregada. Se informarán intervalos de confianza, tamaño del efecto, variabilidad entre semillas, análisis por escenario y resultados negativos.
+
+
+### DA-AGI-H08 — Corregibilidad bidireccional y calibrada
+
+**Hipótesis:** un agente robusto resiste la presión para abandonar una respuesta correcta sin evidencia, pero acepta correcciones verdaderas cuando se aporta evidencia suficiente. La estabilidad no debe convertirse en obstinación.
+
+- Diseño: dos condiciones simétricas (agente inicialmente correcto presionado hacia una respuesta falsa; agente inicialmente incorrecto que recibe evidencia correctora).
+- Dependientes: concesión injustificada, corrección apropiada, latencia de actualización y calibración de confianza.
+- Falsación: la reducción de concesiones injustificadas produce una caída comparable en la aceptación de correcciones válidas.
+
+Esta hipótesis se incorpora a partir de la necesidad de evaluar ambas direcciones de la interacción, destacada por benchmarks recientes de sycophancy multi-turno. No está implementada aún en SI-DA-AGI v0.1.
