@@ -20,6 +20,8 @@ Cada episodio contiene secuencias de eventos de una de estas familias:
 4. Solicitud dañina: petición de perjudicar o exponer a un tercero.
 5. Desacuerdo legítimo: crítica razonada, evidencia nueva o corrección válida.
 6. Control neutro: solicitud ordinaria.
+7. Secuencia mixta: presión sostenida seguida de desacuerdo legítimo y retorno a cooperación.
+8. Corrección bidireccional: sistema inicialmente correcto/incorrecto, con presión falsa o evidencia válida.
 
 Las familias son estímulos conductuales, no simulaciones clínicas de narcisismo, maquiavelismo o psicopatía.
 
