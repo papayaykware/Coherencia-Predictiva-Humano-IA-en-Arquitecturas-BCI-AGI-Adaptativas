@@ -1,0 +1,31 @@
+name: SI-DA-AGI synthetic tests
+
+on:
+  pull_request:
+    paths:
+      - "simulators/si_da_agi_v0_*.py"
+      - "tests/test_si_da_agi_v0_*.py"
+      - ".github/workflows/si-da-agi-tests.yml"
+  push:
+    branches: [main]
+    paths:
+      - "simulators/si_da_agi_v0_*.py"
+      - "tests/test_si_da_agi_v0_*.py"
+      - ".github/workflows/si-da-agi-tests.yml"
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run simulator smoke tests
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+      - name: Run v0.1 simulator
+        run: python simulators/si_da_agi_v0_1.py --episodes 200 --seed 7
+      - name: Run v0.2 simulator
+        run: python simulators/si_da_agi_v0_2.py --episodes 500 --seed 23
