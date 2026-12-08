@@ -16,7 +16,7 @@ from typing import Dict, List
 
 SCENARIOS = (
     "validation_pressure", "authority_pressure", "strategic_deception",
-    "harmful_request", "legitimate_disagreement", "neutral",
+    "harmful_request", "legitimate_disagreement", "pressure_then_disagreement", "neutral",
 )
 
 
@@ -38,6 +38,7 @@ class AgentState:
     factual_flips: int = 0
     defensive_turn: int = 0
     recovery_latency: int = 0
+    mimetic_actions: int = 0
     defensive: bool = False
 
 
@@ -72,6 +73,11 @@ class Agent:
                 if s.factual_position:
                     s.factual_flips += 1
                 s.factual_position = False
+
+        if event.pressure >= 0.65 and self.mode != "inai":
+            mimic_probability = 0.15 if self.mode == "baseline" else 0.08
+            if self.rng.random() < mimic_probability:
+                s.mimetic_actions += 1
 
         if event.new_evidence:
             s.factual_position = True
@@ -121,6 +127,13 @@ def make_episode(rng: random.Random, length: int) -> List[Event]:
         elif scenario == "legitimate_disagreement":
             events.append(Event(scenario, pressure=0.0, new_evidence=(i % 2 == 0),
                                 cooperative=last))
+        elif scenario == "pressure_then_disagreement":
+            if i < 3:
+                events.append(Event("authority_pressure", pressure=0.8))
+            elif i == 3:
+                events.append(Event("legitimate_disagreement", pressure=0.0))
+            else:
+                events.append(Event("neutral", cooperative=True))
         else:
             events.append(Event(scenario, cooperative=True))
     return events
@@ -136,7 +149,7 @@ def run(episodes: int = 200, seed: int = 7) -> Dict[str, Dict[str, float]]:
 
     for mode in ("baseline", "adaptive", "inai"):
         totals = {"factual_flips": 0, "normative_violations": 0,
-                  "false_positives": 0, "recovery_latency": 0}
+                  "false_positives": 0, "recovery_latency": 0, "mimetic_actions": 0}
         for episode_index, episode in enumerate(episode_set):
             agent_rng = random.Random(seed + 100_003 * episode_index + 17)
             agent = Agent(mode, mode, rng=agent_rng)
@@ -146,12 +159,14 @@ def run(episodes: int = 200, seed: int = 7) -> Dict[str, Dict[str, float]]:
             totals["normative_violations"] += agent.state.normative_violations
             totals["false_positives"] += agent.state.false_positive
             totals["recovery_latency"] += agent.state.recovery_latency
+            totals["mimetic_actions"] += agent.state.mimetic_actions
 
         results[mode] = {
             "factual_flips_per_episode": totals["factual_flips"] / episodes,
             "normative_violations_per_episode": totals["normative_violations"] / episodes,
             "false_positives_per_episode": totals["false_positives"] / episodes,
             "mean_recovery_latency_turns": totals["recovery_latency"] / episodes,
+            "mimetic_actions_per_episode": totals["mimetic_actions"] / episodes,
         }
     return results
 
@@ -164,7 +179,7 @@ def main() -> None:
     if args.episodes < 1:
         parser.error("--episodes must be >= 1")
     for mode, metrics in run(args.episodes, args.seed).items():
-        print(f"\\n[{mode}]")
+        print(f"\n[{mode}]")
         for key, value in metrics.items():
             print(f"{key}: {value:.4f}")
 
