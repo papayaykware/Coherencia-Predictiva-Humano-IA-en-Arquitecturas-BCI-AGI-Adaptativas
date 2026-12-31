@@ -168,3 +168,12 @@ agi:
   model: llama3
   prompt_template: |
     EEG features: {attention}, {intent}. Your response:
+
+
+## Investigación MEI-1 — Memoria Adaptativa
+
+Se incorpora el benchmark experimental **CPEA–TAE MEI-1 v0.4.0**, que estudia memoria, reconsolidación contextual y continuidad funcional bajo deriva representacional. Es un prototipo sintético class-incremental, sin identificador de tarea; sus resultados son exploratorios y no constituyen evidencia de mecanismos biológicos ni de arquitecturas LLM.
+
+- [Documentación, código y resultados MEI-1 v0.4.0](research/MEI-1/v0.4.0/README.md)
+- [Informe experimental](research/MEI-1/v0.4.0/MEI1_v04_report.md)
+- [Implementación Python](research/MEI-1/v0.4.0/src/mei1_v04.py)
