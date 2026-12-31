@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, please cite the repository and version."
+title: "CPEA–TAE MEI-1 v0.4: Memoria Adaptativa bajo Deriva Representacional"
+authors:
+  - family-names: "Ciborro Granados"
+    given-names: "Francisco Javier"
+  - name: "ChatGPT (OpenAI)"
+    affiliation: "AI-assisted development and documentation"
+version: "0.4.0"
+date-released: "2026-12-31"
+license: "CC-BY-NC-4.0"
+keywords:
+  - continual learning
+  - adaptive memory
+  - representational drift
+  - reconsolidation
+  - CPEA
+  - TAE
