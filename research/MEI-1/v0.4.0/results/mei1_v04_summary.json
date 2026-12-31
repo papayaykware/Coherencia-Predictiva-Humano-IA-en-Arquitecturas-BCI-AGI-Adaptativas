@@ -1,0 +1,38 @@
+{
+  "contextual_adaptive": {
+    "mean_accuracy": {"mean": 0.6001000002026557, "sd": 0.02716016819192707, "n": 5},
+    "old_class_accuracy": {"mean": 0.47506666382153834, "sd": 0.03822912631165406, "n": 5},
+    "new_class_accuracy": {"mean": 0.9752000093460083, "sd": 0.0060991779743019125, "n": 5},
+    "functional_drift_mse": {"mean": 0.1822856217622757, "sd": 0.009392569688095258, "n": 5},
+    "target_reconsolidation_drift_mse": {"mean": 0.000007899867068772436, "sd": 0.00000284741771220753, "n": 5},
+    "estimated_memory_bytes": {"mean": 6144.0, "sd": 0.0, "n": 5}
+  },
+  "functional_fixed": {
+    "mean_accuracy": {"mean": 0.6007000029087066, "sd": 0.026964323836013483, "n": 5},
+    "old_class_accuracy": {"mean": 0.47586666742960615, "sd": 0.03796606001769917, "n": 5},
+    "new_class_accuracy": {"mean": 0.9752000093460083, "sd": 0.0060991779743019125, "n": 5},
+    "functional_drift_mse": {"mean": 0.18235903978347778, "sd": 0.009245374842310508, "n": 5},
+    "target_reconsolidation_drift_mse": {"mean": 0.0, "sd": 0.0, "n": 5},
+    "estimated_memory_bytes": {"mean": 6144.0, "sd": 0.0, "n": 5}
+  },
+  "hybrid": {
+    "mean_accuracy": {"mean": 0.7562000006437302, "sd": 0.01284815092239312, "n": 5},
+    "old_class_accuracy": {"mean": 0.7174666682879131, "sd": 0.013875640851288805, "n": 5},
+    "new_class_accuracy": {"mean": 0.8723999977111816, "sd": 0.025274500898725877, "n": 5},
+    "functional_drift_mse": {"mean": 0.09565172791481018, "sd": 0.010808719807551537, "n": 5},
+    "target_reconsolidation_drift_mse": {"mean": 0.0, "sd": 0.0, "n": 5},
+    "estimated_memory_bytes": {"mean": 7152.0, "sd": 0.0, "n": 5}
+  },
+  "replay": {
+    "mean_accuracy": {"mean": 0.7773999989032745, "sd": 0.014174797355502228, "n": 5},
+    "old_class_accuracy": {"mean": 0.7486666679382324, "sd": 0.011333325914310053, "n": 5},
+    "new_class_accuracy": {"mean": 0.8635999917984009, "sd": 0.02527449830460317, "n": 5},
+    "estimated_memory_bytes": {"mean": 8160.0, "sd": 0.0, "n": 5}
+  },
+  "sequential": {
+    "mean_accuracy": {"mean": 0.45950000191805884, "sd": 0.042477938246185586, "n": 5},
+    "old_class_accuracy": {"mean": 0.28226667119500537, "sd": 0.0581293611421385, "n": 5},
+    "new_class_accuracy": {"mean": 0.9911999940872193, "sd": 0.004604344748037935, "n": 5},
+    "estimated_memory_bytes": {"mean": 0.0, "sd": 0.0, "n": 5}
+  }
+}
