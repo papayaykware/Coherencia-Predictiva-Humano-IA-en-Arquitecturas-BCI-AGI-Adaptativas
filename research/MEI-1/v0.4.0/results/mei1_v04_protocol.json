@@ -1,0 +1,19 @@
+{
+  "version": "0.4.0",
+  "seeds": [17, 29, 43, 61, 79],
+  "classes": 4,
+  "task_regime": "class-incremental; no task ID supplied to model",
+  "conditions": ["sequential", "replay", "functional_fixed", "contextual_adaptive", "hybrid"],
+  "memory_budget_bytes": 8192,
+  "replay_item_bytes": 16,
+  "functional_item_bytes": 32,
+  "epochs_per_stage": 12,
+  "train_examples_per_class": 320,
+  "test_examples_per_class": 500,
+  "distill_weight": 0.3,
+  "reconsolidation_ema": 0.1,
+  "confidence_gate": 0.8,
+  "coordinate_drift": "orthogonal latent-coordinate rotation at class boundaries; logits invariant at transform instant",
+  "memory_accounting": "payload estimate; excludes Python/tensor/container overhead",
+  "warning": "synthetic engineering benchmark only; not biological or LLM-mechanism evidence"
+}
